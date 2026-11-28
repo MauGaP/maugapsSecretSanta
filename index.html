@@ -1,105 +1,51 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amigo Invisible</title>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="https://kit.fontawesome.com/9cc3cf5786.js" crossorigin="anonymous"></script>
 </head>
-
 <body>
     <header>
-        <a href="javascript:void(0)" id="languageSwitcher">Switch to English</a>
+        <button id="languageSwitcher" type="button">Switch to English</button>
         <h1 id="headerTitle">🎅 Sorteo del Amigo Invisible 🎅</h1>
-        <div class="header-actions">
-            <button id="addFriendsButton" type="button" class="button">Añadir más amigos</button>
-            <button id="clearAllButton" type="button" class="button button-right">Borrar todos</button>
-        </div>
     </header>
-
     <main>
-        <section class="instructions">
-        </section>
+        <p id="instructions"></p>
         <section class="friend-list">
-            <form id="friendForm">
+            <div class="table-scroll">
                 <table id="friendsTable">
-                    <thead>
-                        <tr>
-                            <th style="display: none;">ID</th>
-                            <th id="nameTh">Nombre</th>
-                            <th id="emailTh">Email</th>
-                            <th id="exclusionTh">Exclusiones (Nombres separados por comma)</th>
-                            <th id="deleteTh">Borrar</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="display:none;">
-                                <input type="hidden" name="id" value="1">
-                            </td>
-                            <td>
-                                <input type="text" name="name" value="Nombre" onblur="saveToSessionStorage()">
-                            </td>
-                            <td>
-                                <input type="email" name="email" value="correo@ejemplo.com"
-                                    onblur="saveToSessionStorage()">
-                            </td>
-                            <td>
-                                <input type="text" name="exclude" value="" onblur="saveToSessionStorage()">
-                            </td>
-                            <td>
-                                <button class="delete-btn disabled" onclick="deleteRow(this)">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="display:none;">
-                                <input type="hidden" name="id" value="2">
-                            </td>
-                            <td>
-                                <input type="text" name="name" value="Nombre" onblur="saveToSessionStorage()">
-                            </td>
-                            <td>
-                                <input type="email" name="email" value="correo@ejemplo.com"
-                                    onblur="saveToSessionStorage()">
-                            </td>
-                            <td>
-                                <input type="text" name="exclude" value="" onblur="saveToSessionStorage()">
-                            </td>
-                            <td>
-                                <button class="delete-btn disabled" onclick="deleteRow(this)">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
+                    <thead><tr><th id="nameTh" scope="col"></th><th id="exclusionTh" scope="col"></th><th id="deleteTh" scope="col"></th></tr></thead>
+                    <tbody></tbody>
                 </table>
-            </form>
+            </div>
+            <div class="actions">
+                <button id="addFriendsButton" type="button" class="button"></button>
+                <button id="clearAllButton" type="button" class="button secondary"></button>
+            </div>
+        </section>
+        <div class="actions"><button id="drawButton" type="button" class="button"></button></div>
+        <p id="messageArea" role="status" aria-live="polite" hidden></p>
+        <section id="results" aria-labelledby="resultsTitle" hidden>
+            <h2 id="resultsTitle"></h2>
+            <div class="graph-heading">
+                <h3 id="graphTitle"></h3>
+                <button id="resetGraphButton" type="button" class="button secondary"></button>
+            </div>
+            <p id="graphHelp"></p>
+            <div class="graph-scroll">
+                <svg id="giftGraph" viewBox="0 0 900 560" role="group" aria-labelledby="graphTitle" aria-describedby="graphHelp"></svg>
+            </div>
+            <p id="graphSelection" role="status" aria-live="polite"></p>
+            <table id="resultsTable">
+                <thead><tr><th id="giverTh" scope="col"></th><th id="receiverTh" scope="col"></th></tr></thead>
+                <tbody></tbody>
+            </table>
         </section>
     </main>
-
-    <footer>
-        <div class="actions">
-            <div id="messageArea"></div>
-            <button id="sendEmailsButton" disabled type="button" class="button button-center">Enviar
-                correos</button>
-            <div id="messageArea"></div>
-        </div>
-    </footer>
-    <script src="client/addfriends.script.js"></script>
     <script src="client/assignsecretsantas.script.js"></script>
-    <script src="client/clearparticipants.script.js"></script>
-    <script src="client/deletefriend.script.js"></script>
-    <script src="client/displaymessage.script.js"></script>
-    <script src="client/languageswitcher.script.js"></script>
-    <script src="client/restoresession.script.js"></script>
-    <script src="client/savesession.script.js"></script>
-    <script src="client/sendassignments.script.js"></script>
-    <script src="client/translation.l18n.js"></script>
-    <script src="client/init.script.js"></script>
+    <script src="client/giftgraph.js"></script>
+    <script src="client/app.js"></script>
 </body>
-
 </html>

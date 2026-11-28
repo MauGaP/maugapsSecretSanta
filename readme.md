@@ -1,78 +1,32 @@
 # Secret Santa Application
-🎅 Secret Santa Magic: Email-Enabled Gift Exchange Organizer 🎄
-Transform the holiday gift-giving experience! This unique project combines the joy of Secret Santa with the convenience of technology, featuring a web service that not only assigns your Secret Santa but also discreetly notifies each participant via email. Perfect for friends, family, and office parties!
 
-![alt text](https://github.com/MauGaP/maugapsSecretSanta/blob/main/maugap_secret_santa.png?raw=true)
+Organiza un sorteo de Amigo Invisible y muestra los resultados en una tabla: quién regala y a quién.
 
-## Overview
+## Ejecutar en local
 
-This Secret Santa application facilitates the organization of a Secret Santa gift exchange. It allows participants to be added, assigns Secret Santas randomly, and sends email notifications with assignments. The application supports both English and Spanish languages.
+El sorteo funciona en el navegador, sin servidor de correo ni credenciales.
 
-## Features
-
-- **Participant Management**: Add and manage participants with names, emails, and exclusion lists.
-- **Secret Santa Assignment**: Randomly assign Secret Santas among participants, ensuring that no one gets their excluded individuals or themselves.
-- **Multilingual Support**: Seamlessly switch between English and Spanish.
-- **Email Notifications**: Automatically send personalized email notifications to each participant with their Secret Santa assignment.
-
-## Technology Stack
-
-- **Frontend**: HTML, CSS, JavaScript
-- **Backend**: Node.js
-- **Email Service**: Nodemailer with Hotmail
-- **Localization**: Support for both English and Spanish languages
-
-## Setup and Installation
-
-0. **Install Node.js**
-
-1. **Clone the Repository**
-
-`git clone https://github.com/MauGaP/maugapsSecretSanta`
-
-2. **Install Dependencies**
-
-`cd [project_directory]`
-
-`npm install`
-
-3. **Set Up Environment Variables**
-
-Create a `.env` file in the root directory with the following content:
-
-```
-EMAIL_USER=your-email@example.com
-EMAIL_PASS=your-email-password
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-## Running the Application
+Abre http://localhost:8080.
 
-1. **Start the Server**
+## Uso
 
-`node ./server/server.js`
+1. Introduce al menos dos nombres distintos.
+2. Opcionalmente, indica a quién no puede regalar cada participante, separando los nombres por comas.
+3. Pulsa **Realizar sorteo** para mostrar la tabla de resultados.
+4. En el gráfico, las flechas indican quién regala a quién. Arrastra los nombres para reorganizarlo o selecciona uno para destacar sus conexiones. También puedes enfocar los nombres con Tab y moverlos con las flechas del teclado (Mayús acelera el movimiento).
+5. Usa **Ordenar en círculo** para recuperar la distribución inicial. Las posiciones se guardan al recargar la misma pestaña. Mover los nombres no cambia las asignaciones.
+6. Puedes pulsarlo de nuevo para realizar otro sorteo; el resultado puede coincidir con el anterior.
 
-2. **Open the Application**
+Cada persona regala a otra y recibe exactamente un regalo. El sorteo respeta las exclusiones e informa si no existe una solución. Todos los resultados son visibles en pantalla.
 
-Access `index.html` in a web browser.
+Los participantes y el último sorteo se conservan al recargar la misma pestaña mediante `sessionStorage`. Editar, añadir o borrar participantes invalida el resultado anterior. **Borrar todos** limpia el sorteo y el formulario.
 
-## Usage
+La interfaz está disponible en español e inglés.
 
-1. **Add Participants**: Enter participant names, emails, and exclusion criteria.
-2. **Assign Secret Santas**: Secret Santas are automatically assigned every time a field is modified.
-3. **Send Email Notifications**: Notify participants of their assignments via email.
+## Código de correo anterior
 
-## Language Switching
-
-The application allows users to switch between English and Spanish using a language selector.
-
-## Contributing
-
-Contributions are welcome. Please adhere to the standard fork, branch, and pull request workflow.
-
-## License
-
-MIT
-
-## Contact
-
-For inquiries or contributions, please contact MauGaP at linkedin.com/in/maugap.
+El backend de Node.js y los scripts anteriores se conservan como referencia, pero la interfaz actual no los utiliza ni envía correos.

@@ -1,192 +1,44 @@
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f8f9fa;
-  color: #333;
-  margin: 0;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-}
-
-header {
-  align-items: center;
-  text-align: center;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background-color: #f8f9fa; /* or your preferred color */
-  z-index: 1000;
-}
-
-#headerTitle {
-  margin: 30px;
-}
-
-#languageSwitcher {
-  position: absolute;
-  top: 20px;
-  right: 40px;
-  cursor: pointer;
-  /* Additional styling for the link */
-}
-
-footer {
-  text-align: center;
-  background-color: #f8f9fa;
-  color: #6c757d;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  z-index: 1000;
-}
-
-main {
-  flex-grow: 1;
-  margin-top: 160px;
-  margin-bottom: 100; /* Adjust based on footer height */
-  padding: 10px; /* Optional padding */
-}
-
-h1 {
-  color: #b3000c;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-th,
-td {
-  border: 1px solid #ddd;
-  padding: 12px 15px;
-}
-
-th {
-  background-color: #f8f9fa;
-  color: #6c757d;
-}
-
-tbody tr:nth-child(odd) {
-  background-color: #f2f2f2;
-}
-
-.button {
-  background-color: #28a745;
-  color: white;
-  padding: 10px 20px;
-  border: 1px solid #218838;
-  border-radius: 5px;
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.3s, box-shadow 0.3s;
-  text-align: center;
-  cursor: pointer;
-  margin: 20px 0;
-}
-
-.button-center {
-  display: block;
-  margin: auto;
-  margin-bottom: 20px;
-}
-
-.button-right {
-  margin-right: 40px;
-}
-
-.button:hover {
-  background-color: #218838;
-}
-
-.button:active {
-  background-color: #1e7e34;
-}
-
-.button:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5);
-}
-
-.delete-btn {
-  border: none;
-  background: none;
-  color: red;
-  cursor: pointer;
-}
-
-.delete-btn.disabled {
-  color: #cccccc; /* Lighter color for disabled state */
-  cursor: default;
-}
-
-.friend-list {
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 120px;
-  background-color: #fff;
-  padding: 15px;
-  border-radius: 5px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.friend-list.with-message {
-  margin-top: 20px;
-}
-
-.header-actions {
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box; /* Include padding in the width */
-  display: inline-flex;
-  justify-content: space-between;
-}
-
-#messageArea {
-  display: none;
-  margin-top: 20px;
-  margin-bottom: 20px;
-}
-
-.message-success {
-  color: green;
-}
-
-.message-error {
-  color: red;
-}
-
-.actions {
-  text-align: center;
-}
-
-#friendsTable input[type='text'],
-#friendsTable input[type='email'] {
-  border: none;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px;
-  background-color: transparent;
-  color: #495057;
-}
-
-#friendsTable input[type='text']:focus,
-#friendsTable input[type='email']:focus {
-  background-color: #e9ecef;
-}
-
-#sendEmailsButton:disabled {
-  margin-top: 20px;
-}
-
-#sendEmailsButton:disabled {
-  background-color: #ccc;
-  color: #666;
-  cursor: not-allowed;
-}
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f8f9fa; color: #333; margin: 0; padding: 24px; }
+header, main { max-width: 1000px; margin: auto; }
+header { text-align: center; }
+h1 { color: #b3000c; margin: 28px 0; }
+#languageSwitcher { display: block; margin-left: auto; border: 0; background: none; color: #176136; text-decoration: underline; cursor: pointer; }
+#instructions { line-height: 1.6; }
+.friend-list, #results { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px #00000014; margin: 24px 0; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { border: 1px solid #ddd; padding: 12px; overflow-wrap: anywhere; }
+th { background: #eef4ef; color: #38513f; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+#friendsTable { min-width: 540px; }
+#friendsTable input { width: 100%; min-width: 120px; border: 1px solid #ccc; border-radius: 4px; padding: 10px; font: inherit; }
+#friendsTable th:first-child { width: 30%; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.button { background: #218838; color: white; padding: 12px 20px; border: 1px solid #17632a; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
+.button:hover { background: #17632a; }
+.secondary { background: white; color: #17632a; }
+.secondary:hover { background: #eef4ef; }
+.delete-btn { background: transparent; border: 0; color: #b3000c; cursor: pointer; padding: 8px; }
+.delete-btn:disabled { color: #777; cursor: default; }
+:focus-visible { outline: 3px solid #1672ba; outline-offset: 3px; }
+#messageArea { text-align: center; line-height: 1.5; }
+.message-success { color: #17632a; }
+.message-error { color: #b3000c; }
+#results h2 { margin-top: 0; }
+@media (max-width: 600px) { body { padding: 12px; } h1 { font-size: 25px; } .friend-list, #results { padding: 12px; } }
+.graph-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.graph-heading h3 { margin: 0; }
+#graphHelp { color: #52605a; line-height: 1.5; }
+.graph-scroll { overflow-x: auto; border: 1px solid #dce6df; border-radius: 8px; background: radial-gradient(circle, #dce6df 1px, transparent 1px) 0 0 / 20px 20px #fbfdfb; }
+#giftGraph { display: block; width: 100%; min-width: 620px; height: auto; }
+.gift-edge { fill: none; stroke: #176136; stroke-width: 2; transition: opacity .15s; pointer-events: none; }
+.gift-edge.muted { opacity: .15; }
+.gift-edge.highlighted { stroke-width: 3.5; }
+.gift-node { cursor: grab; touch-action: none; user-select: none; outline: none; }
+.gift-node ellipse { fill: white; stroke: #8bb59a; stroke-width: 2; }
+.gift-node text { fill: #20452e; font-size: 16px; font-weight: bold; pointer-events: none; }
+.gift-node.selected ellipse { fill: #e6f5eb; stroke: #176136; stroke-width: 3; }
+.gift-node:focus-visible ellipse { stroke: #1672ba; stroke-width: 4; }
+.gift-node.dragging { cursor: grabbing; }
+#graphSelection { min-height: 1.5em; line-height: 1.5; color: #176136; }
